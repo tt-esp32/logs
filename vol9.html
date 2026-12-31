@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AI対話ログ 第9巻</title><style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;background:#131314;color:#e3e3e3;margin:0;line-height:1.8}
+.hd{position:sticky;top:0;background:#1e1f20;padding:12px 24px;border-bottom:1px solid #333;display:flex;justify-content:space-between;z-index:100}
+.hd a{color:#8ab4f8;margin-left:16px;text-decoration:none;font-size:13px;font-weight:bold}
+.box{display:block;max-width:900px;margin:32px auto;padding:0 20px 100px}
+.row{display:flex;width:100%;margin-bottom:32px;box-sizing:border-box}
+.u{justify-content:flex-end;margin-top:12px}
+.a{justify-content:flex-start}
+.mu{background:#2b303a;color:#ffffff;padding:16px 22px;border-radius:20px 20px 4px 20px;max-width:92%;border:1px solid #4a5568;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
+.ma{width:100%;padding:12px 16px;border-bottom:1px solid #2c2e33;padding-bottom:28px}
+.bd{white-space:pre-wrap;tab-size:4;font-size:15px}
+.lb{font-size:12px;font-weight:bold;margin-bottom:8px;color:#8ab4f8}
+.u .lb{text-align:right;color:#90cdf4}
+.ma .lb{color:#81c995}
+.cb{background:#0d0d0e;border:1px solid #3c4043;border-radius:8px;margin:14px 0;overflow:hidden;white-space:normal}
+.ch{background:#282a2c;padding:6px 14px;font-size:12px;color:#9aa0a6;display:flex;justify-content:space-between;align-items:center}
+.ch button{background:#3c4043;color:#fff;border:none;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:11px}
+pre{margin:0;padding:16px;overflow-x:auto;font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:14px;line-height:1.6;color:#d2e3fc;white-space:pre;tab-size:4;letter-spacing:0.4px}
+</style></head><body><div class="hd"><span>AI対話ログ 第9/9巻</span><div><button onclick="tgU(this)" style="background:#3c4043;color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;font-weight:bold;margin-right:8px">👤 開発者発言のみ表示</button><a href="vol8.html">← 前の巻へ</a></div></div><div class="box"><div class="row u"><div class="mu"><div class="lb">👤 あなた</div><div class="bd">⁠）を、
+
+
+⁠（Pゲイン）：バネの強さ（大きくすると速く動くが、やりすぎるとブルブル震える）
+
+⁠（Iゲイン）：重力や摩擦に負けないための押し込み力（普通は最初は 
+⁠ でよく、どうしても少しズレが残るときだけ少し足す）</div></div></div><div class="row a"><div class="ma"><div class="lb">🤖 AI</div><div class="bd">⁠）を決めるときは、難しい数式を解くのではなく「限界感度法（ジーグラー・ニコルス法）」と呼ばれる超シンプルな現物合わせの手順を使います。
+まず 
+
+⁠、
+
+⁠）を使うと、「微分（変化の勢い）」が「ただの 
+
+⁠ の掛け算」に、「積分（積み重ね）」が「ただの 
+
+⁠ という変換で左半分が円の中に押し込められます）。
+直感的な意味（なぜ半径 
+⁠ なのか？）
+制御の1ステップごとに、揺れの大きさが 
+⁠ 倍（円の内側：
+
+⁠） になれば、
+
+⁠ とどんどん小さくなってピタッと止まります（安定）。
+逆に、揺れの大きさが 
+⁠ 倍（円の外にはみ出す：
+
+⁠） になると、
+
+
+⁠（システム行列）：ロボット自身の物理法則（「前に傾いたらどれくらい加速するか」などの絡み合いを表した表）。
+
+⁠（入力行列）：モーターやプロペラを回したとき、どこにどれだけ力が伝わるかを表した表。
+
+
+#include &lt;Servo.h&gt;
+#include &quot;Arduino_RouterBridge.h&quot;
+
+Servo panServo;   // 左右用（9番ピン）
+Servo tiltServo;  // 上下用（10番ピン）
+
+const int PAN_DIR = -1;
+const int TILT_DIR = 1;
+
+  moveServos(1500, 1500);
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  if (!isRunning) return;
+
+      if (tiltUs &gt; 1505) tiltUs -= 3;
+      else if (tiltUs &lt; 1495) tiltUs += 3;
+
+      moveServos(panUs, tiltUs);
+    }
+  }
+}
+
+void heartbeat() {
+  isRunning = true;
+  lastHeartbeatTime = millis();
+}
+
+void set_led(bool state) {
+  digitalWrite(13, state ? HIGH : LOW);
+}
+
+  if (now - lastTrackTime &lt; 40) return;
+  lastTrackTime = now;
+
+  bool moved = false;
+
+  if (moved) {
+    moveServos(panUs, tiltUs);
+  }
+}
+
+      moveServos(panUs, tiltUs);     // 計算したパトロール位置へサーボを駆動
+    }
+  }
+}
+
+  bool moved = false;             // 今回実際にサーボを動かす必要があるかを判定するフラグ
+
+      moveServos(panUs, tiltUs);     // 計算したパトロール位置へサーボを駆動
+    }
+  }
+}
+
+  bool moved = false;             // 今回実際にサーボを動かす必要があるかを判定するフラグ
+
+---
+
+## 28. Wi-Fi以外の合法的冗長通信規格とフェイルセーフ回線設計
+
+## 1. 機体・基板の基本仕様（PCBシルク印刷・顕微鏡解析結果：2026-12-26）
+
+---
+
+## 2. 基板シルク印刷から確定したピン配置マップ
+
+### ① IMU（GY-6500 / GY-9250）接続ピン（I2C通信）
+
+---
+
+## 3. バッテリー・コネクタ適合仕様と運用方針
+
+---
+
+## 4. 2機体制（完成品1号機 ＆ 組み立てキット2号機）の実験戦略
+
+---
+
+
+⁠」がどうしてもドリフトしてしまいます。
+そこに ToFレーザー（高さ 
+⁠ の直接観測） と 光学フロー（速度 
+
+
+⁠ の直接観測） を加えてカルマンフィルタで統合することで、ロボットの状態ベクトル 
+
+---
+
+
+前のプロンプトにスキップする
+質問する</div></div></div></div><script>function cp(b){navigator.clipboard.writeText(b.parentElement.nextElementSibling.innerText).then(()=>{b.innerText="完了!";setTimeout(()=>b.innerText="コピー",1200)})}let uOnly=false;function tgU(btn){uOnly=!uOnly;document.querySelectorAll(".row.a").forEach(e=>e.style.display=uOnly?"none":"flex");btn.innerText=uOnly?"📖 全文表示に戻す":"👤 開発者発言のみ表示";btn.style.background=uOnly?"#2b6cb0":"#3c4043";}</script></body></html>
