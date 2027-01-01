@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>プロジェクト全体像・取り組み解説</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;background:#131314;color:#e3e3e3;margin:0;line-height:1.85}
+.hd{position:sticky;top:0;background:#1e1f20;padding:12px 24px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.hd span{font-weight:bold;font-size:14px}
+.hd a{color:#8ab4f8;text-decoration:none;font-size:13px;font-weight:bold}
+.box{max-width:860px;margin:36px auto;padding:0 20px 80px}
+.card{background:#1e1f20;border:1px solid #3c4043;border-radius:12px;padding:24px;margin-bottom:24px}
+h2{font-size:17px;margin:0 0 14px;color:#8ab4f8;border-left:4px solid #8ab4f8;padding-left:12px}
+p{font-size:15px;margin:0 0 14px}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:12px;font-size:14.5px}
+.links a{display:inline-block;background:#282a2c;border:1px solid #5f6368;color:#8ab4f8;text-decoration:none;padding:8px 14px;border-radius:8px;margin:6px 8px 0 0;font-size:13.5px;font-weight:bold}
+.links a:hover{background:#3c4043}
+</style>
+</head>
+<body>
+<div class="hd">
+  <span>プロジェクト全体像・取り組み解説</span>
+  <a href="https://hatenablog.com">← ブログの扉ページへ戻る</a>
+</div>
+<div class="box">
+  <div class="card">
+    <h2>取り組んでいる3つの開発テーマ</h2>
+    <ul>
+      <li><strong>1. 自律移動・監視追尾ロボットシステム（屋内〜屋外構想）</strong><br>
+      Linux（WSL2 / Ubuntu）上の ROS 2 Jazzy を中核とし、エッジマイコンやサブPCと連携して動作するロボット制御基盤を構築しています。画像認識（YOLOv8）による人物追尾や、Gazeboシミュレータを用いた4WDローバーの屋外自律走行・LiDAR/IMU/GNSS統合の検証を進めています。</li>
+      <li><strong>2. 市販ESP32搭載マイクロドローンのリバースエンジニアリング</strong><br>
+      市販の小型ドローン（無人機Z1 V2.2）の基板調査からスタートし、搭載されたESP32の純正ファームウェア（4MB）の吸い出し・バックアップ、Wi-Fi通信パケットのキャプチャ、HTTP JSON制御コマンドの解読を実施。独自にROS 2ブリッジを構築し、フェイルセーフ付きでの制御実験を行っています。</li>
+      <li><strong>3. AI協働による個人開発アーキテクチャの模索</strong><br>
+      企業チームのような分業ができない個人開発において、AIとの対話を機能ごとにスレッド分割し、Gitで設計仕様書を一元管理する開発手法を実践しています。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>主な使用技術・開発環境</h2>
+    <ul>
+      <li><strong>ミドルウェア・シミュレーション</strong>：ROS 2 Jazzy / Gazebo / micro-ROS</li>
+      <li><strong>OS・開発環境</strong>：Windows 11 + WSL2（Ubuntu 24.04）/ VS Code / PlatformIO / Git</li>
+      <li><strong>ハードウェア・マイコン</strong>：ESP32 / Arduino UNO Q / Raspberry Pi / IMU・LiDAR等</li>
+      <li><strong>言語・AI技術</strong>：Python / C++ / YOLOv8（GPU推論）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>公開中の完全無修正アーカイブ（全3シリーズ）</h2>
+    <p>それぞれのテーマに対応する生の対話ログは、以下の目次ページからブラウザでそのまま読めます。</p>
+    <div class="links">
+      <a href="https://github.io">📘 技術開発ログ本編（全9巻）</a>
+      <a href="https://github.io">🚁 ドローン解析ログ（全6巻）</a>
+      <a href="https://github.io">☕ 雑談・思考ログ番外編（全4巻）</a>
+      <a href="https://hatenablog.com">🏠 玄関口（はてなブログ）</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
